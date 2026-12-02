@@ -16,7 +16,7 @@ pip install -r requirements.txt
 
 Ảnh HEIC của iPhone cần `pillow-heif` để đổi sang JPEG (OpenCV không đọc được HEIC).
 
-## 1. Tấm nhựa vàng: ánh xạ độ cao
+## 1. Ánh xạ độ cao
 
 Quy trình (chi tiết trong báo cáo): chọn 4 góc mặt trên, nắn chỉnh bằng homography (tỉ lệ dài/rộng tính từ ma trận
 camera K), tách hốc bằng độ bão hòa màu HSV + Otsu, ước lượng độ sâu hốc từ dải thành nhìn thấy
@@ -43,7 +43,7 @@ Kết quả với ảnh đầu tiên của bộ 13 ảnh: tỉ lệ dài/rộng 
 (kể cả độ sâu hốc) tỉ lệ theo hai giả định này. Mô hình mới dùng 1 trong 13 ảnh, biên hốc còn sai (méo, bị bo
 tròn), một độ sâu chung cho cả 5 hốc, nên **chưa giống vật thật hoàn toàn** (xem phần Kết quả trong báo cáo).
 
-## 2. Khối Rubik: visual hull trên tờ marker (mở rộng)
+## 2. Visual hull 
 
 Tờ marker ArUco A4 cho tư thế máy ảnh của từng ảnh trong cùng một hệ tọa độ mm. Mỗi ảnh được tách vật
 (màu Lab so với giấy, tinh chỉnh bằng GrabCut), rồi cắt khối voxel theo các mặt nạ.
@@ -103,11 +103,3 @@ Các module còn lại trong `face3d/` (stereo, ghép đám mây điểm, vision
 Ảnh gốc, ảnh hiệu chỉnh và kết quả trung gian không nằm trong repo (`data/`, `outputs/` đã được bỏ qua).
 Muốn chạy lại, đặt ảnh theo cấu trúc ở trên: ảnh tấm nhựa trong `data/raw_360/`, ảnh Rubik trong
 `data/rubik/views_mv/`, ảnh bàn cờ để hiệu chỉnh trong `data/rubik/calib/`.
-
-## Hạn chế
-
-- Tấm nhựa: kích thước thật chưa đo, mới dùng 1/13 ảnh, bốn góc chọn tay, biên hốc chưa chính xác.
-- Rubik: hiệu chỉnh bàn cờ RMS 1,435 px (chưa đạt < 1 px vì bàn cờ in không phẳng), tư thế máy ảnh còn nhiễu
-  khoảng 3 px (giấy gợn), mới có 8 ảnh góc thấp, chưa đo thước kẹp để có sai số theo mm.
-- `top_plane` và `convex` chỉ đúng với vật có đỉnh phẳng và lồi; vật có phần lõm (cục sạc) cần cách xử lý khác.
-- Visual hull không biểu diễn được phần lõm và luôn lớn hơn hoặc bằng vật thật.
