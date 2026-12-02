@@ -1,0 +1,320 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{vietnam}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage{float}
+\usepackage[colorlinks=true, linkcolor=black, urlcolor=blue, citecolor=blue]{hyperref}
+\usepackage{amsmath}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{array}
+\usepackage{tabularx}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning}
+\graphicspath{{./output/}{./}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[C]{\thepage}
+
+\definecolor{lightblue}{rgb}{0.68, 0.85, 0.90}
+\definecolor{codebg}{rgb}{0.96, 0.96, 0.96}
+\lstset{
+    language=Python,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue!70!black}\bfseries,
+    stringstyle=\color{red!60!black},
+    commentstyle=\color{green!40!black},
+    backgroundcolor=\color{codebg},
+    frame=single,
+    rulecolor=\color{black!30},
+    breaklines=true,
+    columns=fullflexible,
+    keepspaces=true,
+    showstringspaces=false
+}
+\setstretch{1.2}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.4em}
+\newcommand{\bai}[1]{\par\vspace{1.5em}\setcounter{section}{0}\setcounter{equation}{0}\addcontentsline{toc}{part}{#1}{\LARGE\bfseries #1}\par\vspace{0.8em}}
+
+\begin{document}
+\begin{titlepage}
+\begin{tikzpicture}[remember picture,overlay,inner sep=0,outer sep=0]
+     \draw[blue!70!black,line width=4pt] ([xshift=-1.5cm,yshift=-2cm]current page.north east) coordinate (A)--([xshift=1.5cm,yshift=-2cm]current page.north west) coordinate(B)--([xshift=1.5cm,yshift=2cm]current page.south west) coordinate (C)--([xshift=-1.5cm,yshift=2cm]current page.south east) coordinate(D)--cycle;
+
+     \draw ([yshift=0.5cm,xshift=-0.5cm]A)-- ([yshift=0.5cm,xshift=0.5cm]B)--
+     ([yshift=-0.5cm,xshift=0.5cm]B) --([yshift=-0.5cm,xshift=-0.5cm]B)--([yshift=0.5cm,xshift=-0.5cm]C)--([yshift=0.5cm,xshift=0.5cm]C)--([yshift=-0.5cm,xshift=0.5cm]C)-- ([yshift=-0.5cm,xshift=-0.5cm]D)--([yshift=0.5cm,xshift=-0.5cm]D)--([yshift=0.5cm,xshift=0.5cm]D)--([yshift=-0.5cm,xshift=0.5cm]A)--([yshift=-0.5cm,xshift=-0.5cm]A)--([yshift=0.5cm,xshift=-0.5cm]A);
+
+
+     \draw ([yshift=-0.3cm,xshift=0.3cm]A)-- ([yshift=-0.3cm,xshift=-0.3cm]B)--
+     ([yshift=0.3cm,xshift=-0.3cm]B) --([yshift=0.3cm,xshift=0.3cm]B)--([yshift=-0.3cm,xshift=0.3cm]C)--([yshift=-0.3cm,xshift=-0.3cm]C)--([yshift=0.3cm,xshift=-0.3cm]C)-- ([yshift=0.3cm,xshift=0.3cm]D)--([yshift=-0.3cm,xshift=0.3cm]D)--([yshift=-0.3cm,xshift=-0.3cm]D)--([yshift=0.3cm,xshift=-0.3cm]A)--([yshift=0.3cm,xshift=0.3cm]A)--([yshift=-0.3cm,xshift=0.3cm]A);
+
+\end{tikzpicture}
+
+\begin{center}
+    \vspace{0.5cm}
+    {\bf\Large ĐẠI HỌC QUỐC GIA HÀ NỘI}\\[0.5em]
+    {\bf\Large TRƯỜNG ĐẠI HỌC CÔNG NGHỆ}\\[2em]
+
+    \vspace{8pt}
+    \includegraphics[width=0.35\textwidth]{rufrbr.png}\\[2em]
+    \vspace{8pt}
+
+    {\bf\LARGE BÁO CÁO ĐỒ ÁN \\[0.5em]
+    \bf\LARGE XỬ LÝ ẢNH VÀ THỊ GIÁC ROBOT}\\[6em]
+\end{center}
+
+\begin{flushleft}
+
+    \hspace*{3.2cm} {\bf\LARGE Giảng viên hướng dẫn:  }\\[0.7em]
+    \hspace*{3.2cm} {\LARGE Bùi Đình Đăng }\\[3em]
+
+    \hspace*{3.2cm} {\bf\LARGE Sinh viên thực hiện: }\\[0.7em]
+    \hspace*{3.2cm} {\LARGE Lương Nguyễn Việt Sang - 23020762}\\[0.9em]
+    \hspace*{3.2cm} {\LARGE Nguyen - 23020763}\\[0.9em]
+    \hspace*{3.2cm} {\LARGE Duong - 23020764}\\[0.9em]
+\end{flushleft}
+
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Giới thiệu đề tài}
+
+\subsection{Bài toán}
+Đề tài chuyển ảnh 2D sang mô hình 3D: chụp một vật thật bằng điện thoại từ nhiều góc xung quanh (khoảng 360$^\circ$), sau đó xử lý các ảnh 2D này trên máy tính để dựng ra một mô hình 3D dạng lưới tam giác (file STL) sao cho giống vật thật nhất có thể, in 3D được và đo được kích thước theo milimét.
+
+Mục tiêu của nhóm là một quy trình chung cho nhiều vật khác nhau chứ không chỉ cho một vật cụ thể. Vật thử nghiệm đầu tiên là khối Rubik 3$\times$3 (hình hộp lập phương, cạnh khoảng 56--57\,mm, nhiều màu, có mặt trắng trùng màu giấy nền), vật tiếp theo dự kiến là một cục sạc điện thoại (có phần lõm, đầu cắm).
+
+\subsection{Hướng tiếp cận}
+Phương án ban đầu là ánh xạ độ cao (heightmap): chụp từ trên xuống, ước lượng độ cao từng điểm ảnh. Nhóm đã thử trên một tấm có các hốc, nhưng kết quả chưa giống vật thật vì ánh xạ độ cao chỉ mô tả được bề mặt nhìn từ một phía, không biểu diễn được mặt bên và mặt đáy của vật. Vì vậy nhóm chuyển sang phương pháp dựng khối từ đường viền (visual hull, hay shape-from-silhouette), kết hợp tờ marker ArUco để biết chính xác vị trí máy ảnh trong từng ảnh. Heightmap được giữ lại làm nhánh so sánh.
+
+Ý tưởng chính: nếu biết vị trí máy ảnh khi chụp mỗi ảnh và tách được vùng vật (mặt nạ) trong ảnh đó, thì vật nhất định nằm trong giao của các hình nón nhìn xuyên qua các mặt nạ. Càng nhiều góc chụp, giao này càng ôm sát vật.
+
+\section{Cơ sở lý thuyết và thuật toán}
+
+\subsection{Mô hình máy ảnh}
+Một điểm 3D $\mathbf{X}=(X,Y,Z)^\top$ (mm, hệ tọa độ gắn với tờ marker) được chiếu lên ảnh theo mô hình lỗ kim:
+\begin{equation}
+\lambda\begin{pmatrix}u\\v\\1\end{pmatrix}=\mathbf{K}\,(\mathbf{R}\mathbf{X}+\mathbf{t}),\qquad
+\mathbf{K}=\begin{pmatrix}f_x&0&c_x\\0&f_y&c_y\\0&0&1\end{pmatrix}
+\end{equation}
+trong đó $\mathbf{K}$ là ma trận nội tại (tiêu cự $f$, tâm ảnh $c$ tính bằng pixel), $(\mathbf{R},\mathbf{t})$ là tư thế của máy ảnh so với tờ marker. Ảnh chụp bằng iPhone (HEIC) đã được máy sửa méo ống kính, nên nhóm không áp thêm hệ số méo.
+
+\subsection{Xác định tư thế máy ảnh bằng marker ArUco}
+Tờ giấy A4 in sẵn 30 marker ArUco (từ điển 4$\times$4, cạnh 22\,mm) xếp thành khung chữ nhật, chừa vùng trống $218\times134$\,mm ở giữa để đặt vật. Vị trí 3D của bốn góc mỗi marker trong hệ tọa độ tờ giấy (gốc ở tâm tờ, mặt phẳng $Z=0$) được biết trước. Với mỗi ảnh:
+\begin{enumerate}
+\item Phát hiện các marker và tinh chỉnh góc ở mức dưới pixel.
+\item Giải bài toán Perspective-n-Point (solvePnP, phương pháp IPPE cho vật phẳng) để có $(\mathbf{R},\mathbf{t})$, sau đó tinh chỉnh Levenberg--Marquardt.
+\item Loại các marker có sai số tái chiếu lớn rồi giải lại. Ảnh nào không đủ marker hoặc sai số quá ngưỡng thì bị bỏ.
+\end{enumerate}
+Ưu điểm so với việc dùng bàn cờ: chỉ cần một tờ giấy cho mọi ảnh, tư thế máy ảnh đồng nhất trong cùng một hệ tọa độ mm, và không cần tính tư thế tương đối giữa các ảnh.
+
+\subsection{Hiệu chỉnh máy ảnh}
+Ma trận $\mathbf{K}$ được ước lượng từ ảnh bàn cờ 9$\times$6 góc trong, ô vuông 24,5\,mm (đã đo thực tế 10 ô bằng 245\,mm), bằng calibrateCamera của OpenCV. Do ảnh vật có tỉ lệ khung hình 9:16 (2268$\times$4032 px), mọi ảnh được thu về cùng cỡ 1440$\times$2560 px và $\mathbf{K}$ được tỉ lệ hóa tương ứng.
+
+\subsection{Tách vật khỏi nền (mặt nạ)}
+Với mỗi ảnh, mặt nạ vật được tạo như sau:
+\begin{enumerate}
+\item Chuyển ảnh sang không gian màu Lab. Lấy màu giấy từ vành sát marker (xa vật) làm màu tham chiếu.
+\item Điểm ảnh thuộc vật nếu khác giấy về sắc độ (chroma) hoặc tối hơn giấy nhiều. Điểm nằm ngoài tờ giấy chỉ tính là vật nếu cũng khác màu nền bàn.
+\item Xóa các vùng marker (nới rộng 1,35 lần), mở/đóng hình thái học, giữ thành phần liên thông chồng lên vùng đặt vật, lấp lỗ.
+\item Với vật lồi (Rubik), lấy bao lồi để lấp mặt trắng trùng màu giấy.
+\end{enumerate}
+\textbf{Tinh chỉnh bằng GrabCut.} Ở ảnh góc thấp, nền là căn phòng lộn xộn nên so màu với giấy bị sai. Nhóm dựng hull sơ bộ từ các ảnh có góc nhìn $\ge 30^\circ$ (mặt nạ tin cậy), chiếu bóng của nó vào mọi ảnh, rồi dùng bóng đó làm mồi cho GrabCut: lõi bóng là chắc chắn vật, ngoài vành 22\,px là chắc chắn nền, vùng giữa để GrabCut quyết định theo màu.
+
+\subsection{Dựng khối bằng visual hull (voxel carving)}
+Không gian quanh vật được chia thành lưới voxel (thô 2\,mm rồi mịn 0,5\,mm). Voxel $\mathbf{x}$ được giữ lại nếu nó chiếu vào bên trong mặt nạ ở hầu hết các ảnh nhìn thấy nó:
+\begin{equation}
+\sum_{i}\mathbb{1}\big[\pi_i(\mathbf{x})\in M_i\big]\;\ge\;\tau\cdot N_{\text{thấy}}(\mathbf{x}),\qquad \tau=0{,}98
+\end{equation}
+với $\pi_i$ là phép chiếu của ảnh $i$ và $M_i$ là mặt nạ. Ngưỡng $\tau<1$ cho phép vài ảnh có mặt nạ hoặc tư thế sai nhẹ mà không làm hỏng cả khối. Sau đó giữ khối liên thông lớn nhất để bỏ đốm nhiễu.
+
+\subsection{Cắt phần thừa ở mặt trên (quét mặt phẳng)}
+Nếu các ảnh chỉ nhìn từ trên cao, hull sẽ bị ``dài'' lên ở đỉnh, vì không ảnh nào cắt được phần trên cùng. Độ thừa cỡ $\tfrac{D}{2}\tan(\text{góc nhìn thấp nhất})$ với $D$ là bề rộng vật. Với vật có mặt trên phẳng, nhóm quét một mặt phẳng nằm ngang $Z=z$ qua vùng giữa mặt trên, lấy mẫu màu xám tại cùng các điểm đó ở tất cả các ảnh, và tính độ lệch chuẩn giữa các ảnh. Khi $z$ đúng bằng độ cao thật, các ảnh nhìn cùng một điểm vật lý nên màu khớp nhau, độ lệch chuẩn nhỏ nhất (Hình~\ref{fig:zsweep}). Phần hull nằm trên mặt phẳng đó bị cắt bỏ. Bước này chỉ đúng với vật có đỉnh phẳng.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\textwidth]{fig_zsweep.png}
+\caption{Quét mặt phẳng trên Rubik thật (41 ảnh góc cao). Độ lệch chuẩn nhỏ nhất ở $z\approx56$\,mm, khớp với chiều cao Rubik thật.}
+\label{fig:zsweep}
+\end{figure}
+
+\subsection{Dựng lưới tam giác và xuất STL}
+Khối voxel được làm mịn nhẹ (Gaussian $\sigma=0{,}8$ voxel), sau đó dùng thuật toán marching cubes để lấy mặt đẳng trị, đóng đáy, đảo chiều mặt nếu thể tích có dấu âm, rồi ghi file STL nhị phân. Chương trình kiểm tra lưới kín (watertight) và tính thể tích.
+
+\section{Quy trình (pipeline)}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.5cm,
+  box/.style={rectangle,rounded corners,draw=blue!60!black,fill=blue!6,minimum width=3.3cm,minimum height=0.95cm,align=center,font=\small},
+  arr/.style={-{Stealth[length=2.2mm]},thick}]
+ \node[box] (a) {Chụp ảnh\\vật trên tờ marker};
+ \node[box,right=of a] (b) {Pose camera\\ArUco + PnP};
+ \node[box,right=of b] (c) {Mặt nạ vật\\Lab + GrabCut};
+ \node[box,below=0.7cm of c] (d) {Visual hull\\voxel carving};
+ \node[box,left=of d] (e) {Cắt mặt trên\\quét mặt phẳng};
+ \node[box,left=of e] (f) {Marching cubes\\+ kiểm tra kín};
+ \node[box,below=0.7cm of f] (g) {File STL\\+ số đo (mm)};
+ \draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d); \draw[arr] (d)--(e); \draw[arr] (e)--(f); \draw[arr] (f)--(g);
+\end{tikzpicture}
+\caption{Sơ đồ quy trình dựng mô hình 3D từ ảnh.}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}l X X@{}}
+\toprule
+\textbf{Bước} & \textbf{Đầu vào} & \textbf{Đầu ra} \\
+\midrule
+0. Hiệu chỉnh & ảnh bàn cờ 24,5\,mm & $\mathbf{K}$, RMS tái chiếu \\
+1. Chụp dữ liệu & vật đặt giữa tờ marker, chụp nhiều góc & ảnh JPEG/HEIC 2268$\times$4032 \\
+2. Tư thế máy ảnh & ảnh, $\mathbf{K}$, bố cục marker & $(\mathbf{R}_i,\mathbf{t}_i)$ mỗi ảnh; loại ảnh xấu \\
+3. Mặt nạ & ảnh, tư thế & mặt nạ nhị phân $M_i$ \\
+3b. Tinh chỉnh mặt nạ & hull sơ bộ, ảnh & $M_i$ chính xác hơn \\
+4. Visual hull & $M_i$, $(\mathbf{R}_i,\mathbf{t}_i)$, $\mathbf{K}$ & lưới voxel nhị phân \\
+4b. Cắt mặt trên & voxel, ảnh & voxel đã bỏ phần thừa \\
+5. Lưới STL & voxel & object\_hull.stl, metrics.json \\
+\bottomrule
+\end{tabularx}
+\caption{Các bước của pipeline.}
+\end{table}
+
+Lệnh chạy: python main.py run -{}-multiview -{}-session data/rubik. Chương trình đọc tham số từ config/default.yaml và ghi đè theo từng phiên trong session.yaml. Có thêm chế độ sinh dữ liệu giả lập có đáp án (python main.py synth -{}-multiview) để kiểm thử thuật toán.
+
+\section{Thiết lập thí nghiệm}
+
+\begin{itemize}
+\item \textbf{Thiết bị}: điện thoại iPhone, camera chính 1$\times$, ảnh dọc tỉ lệ 9:16 (2268$\times$4032 px).
+\item \textbf{Tờ marker}: A4 nằm ngang, 30 marker 22\,mm, in đúng 100\% (không ``fit to page''); tạo bằng tools/make\_marker\_sheet.py.
+\item \textbf{Vật}: khối Rubik 3$\times$3, đặt vào vùng trống giữa tờ giấy.
+\item \textbf{Dữ liệu}: 49 ảnh gồm 41 ảnh góc nhìn 36--79$^\circ$ (so với mặt bàn) và 8 ảnh góc thấp 24--34$^\circ$ (xem Hình~\ref{fig:samples}).
+\item \textbf{Hiệu chỉnh}: 25 ảnh bàn cờ, giữ 20 ảnh tốt nhất, mô hình méo k1k2.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{fig_samples.jpg}
+\caption{Ba ảnh trong bộ dữ liệu: nhìn từ trên xuống, góc trung bình, và góc thấp (nền là căn phòng).}
+\label{fig:samples}
+\end{figure}
+
+\section{Tiến độ hiện tại}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+\textbf{Hạng mục} & \textbf{Trạng thái} & \textbf{Ghi chú} \\
+\midrule
+Tờ marker ArUco A4 & Xong & Đã in và dùng chụp dữ liệu thật \\
+Pose camera từ marker & Xong & 49/49 ảnh thật dùng được \\
+Hiệu chỉnh máy ảnh & Tạm dùng & RMS 1,435\,px (chưa đạt mục tiêu $<1$\,px) \\
+Mặt nạ (Lab + bao lồi) & Xong & Cho vật lồi; chưa tổng quát cho vật có phần lõm \\
+Tinh chỉnh mặt nạ GrabCut & Xong & Cần cho ảnh góc thấp \\
+Visual hull + STL & Xong & Lưới kín, 169\,nghìn tam giác \\
+Cắt mặt trên & Xong & Chỉ cho vật có đỉnh phẳng \\
+Dữ liệu giả lập + test tự động & Xong & Có đáp án để đo sai số \\
+Mô hình Rubik thật & Có kết quả & Đúng khối và kích thước chính, cạnh còn bo \\
+Quét mặt phẳng cho vùng lõm & Chưa làm & Cần cho cục sạc \\
+Tô màu / texture & Chưa làm & --- \\
+Đo thước kẹp, sai số theo mm & Chưa làm & Chưa có số đo thật để so \\
+Cục sạc & Chưa làm & Đối tượng thứ hai \\
+\bottomrule
+\end{tabularx}
+\caption{Trạng thái các hạng mục.}
+\end{table}
+
+\section{Kết quả}
+
+\subsection{Kiểm thử trên dữ liệu giả lập}
+Dữ liệu giả lập là khối lập phương 56\,mm đặt trên tờ marker được vẽ lại bằng phép chiếu, thêm bóng, nhiễu và nén JPEG, chụp quanh ba vòng (độ cao 15$^\circ$, 40$^\circ$, 80$^\circ$). Biết hình thật nên đo được sai số:
+\begin{itemize}
+\item Sai số tái chiếu marker 0,27\,px, 20/20 ảnh dùng được.
+\item Khi có vòng chụp thấp 12$^\circ$: khoảng cách Chamfer $\approx 0{,}97$\,mm, sai thể tích $+0{,}7\%$, chiều cao dư $+3$\,mm.
+\item Còn một điểm Hausdorff lệch khoảng 12\,mm chưa xử lý.
+\item Bài kiểm thử tự động (lưới kín, Chamfer $<2$\,mm, sai thể tích $<20\%$) đạt.
+\end{itemize}
+
+\subsection{Trên ảnh Rubik thật}
+\textbf{Các vấn đề gặp phải và cách xử lý.}
+\begin{enumerate}
+\item Toàn bộ ảnh bị loại: sai số marker trên ảnh thật là 3--7\,px (tờ giấy hơi gợn), lớn hơn ngưỡng 1,5\,px chỉnh theo dữ liệu giả lập. Đã nâng ngưỡng lên 8\,px (tương ứng khoảng 0,3\,mm).
+\item Hệ số méo của bàn cờ làm xấu pose: sai số marker tăng từ 2,6 lên 4,8\,px, vì ảnh iPhone đã sửa méo và tờ bàn cờ không phẳng. Nhóm tắt bước khử méo, và dùng tiêu cự tự ước lượng từ 41 ảnh tờ marker ($f\approx1950$\,px thay cho 1863\,px của bàn cờ).
+\item Mặt trắng của Rubik trùng màu giấy: mặt nạ bị thủng, hull mất phần thân. Khắc phục bằng bao lồi của mặt nạ.
+\item Hull cao quá (71,5\,mm) vì không có ảnh góc thấp: khắc phục bằng quét mặt phẳng (Hình~\ref{fig:zsweep}).
+\item Thêm ảnh góc thấp lại làm hull co lại (còn 46,5\,mm): nền phòng làm mặt nạ sai. Khắc phục bằng GrabCut khởi tạo từ hull sơ bộ (Hình~\ref{fig:masks}).
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{fig_masks.jpg}
+\caption{Mặt nạ ở ba ảnh góc thấp. Hàng trên: mặt nạ gốc (đường đỏ) bị sai do nền phòng hoặc bị cắt. Hàng dưới: sau khi tinh chỉnh bằng GrabCut (đường xanh) bám đúng viền khối.}
+\label{fig:masks}
+\end{figure}
+
+\textbf{Bảng kết quả theo cấu hình.}
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Cấu hình} & \textbf{Kích thước (mm)} & \textbf{Thể tích (cm$^3$)} \\
+\midrule
+41 ảnh cao, chưa cắt mặt trên & $62\times60\times71{,}5$ & 193 \\
+41 ảnh cao + cắt mặt trên & $62\times60\times57{,}5$ & 178 \\
+49 ảnh, mặt nạ gốc & $62\times60\times46{,}5$ & 75 (hỏng) \\
+49 ảnh + GrabCut + cắt mặt trên (hiện tại) & $62\times57{,}5\times57{,}5$ & 158 \\
+\midrule
+Rubik thật (tham khảo, chưa đo) & khoảng $56$--$57$ mỗi cạnh & khoảng 180 \\
+\bottomrule
+\end{tabular}
+\caption{Kích thước và thể tích mô hình theo từng cấu hình. Giá trị tham khảo của Rubik chưa được đo bằng thước kẹp.}
+\end{table}
+
+\textbf{Mô hình cuối cùng} (Hình~\ref{fig:stl}) là lưới kín gồm 169\,188 tam giác, kích thước $62{,}0\times57{,}5\times57{,}5$\,mm, thời gian chạy khoảng 1 phút 47 giây cho 49 ảnh. Mặt cắt ngang đo được $57{,}3\times61{,}1$\,mm và khối xoay khoảng $12^\circ$ so với trục tờ marker. Chiều cao 57,5\,mm khớp với Rubik thật.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig_stl.png}
+\caption{Mô hình STL của khối Rubik nhìn từ ba hướng.}
+\label{fig:stl}
+\end{figure}
+
+\subsection{Đánh giá}
+Mô hình đã đúng là một khối hộp và đúng kích thước chính, nhưng chưa giống vật thật hoàn toàn: các cạnh và góc bị bo tròn, bề mặt hơi gồ ghề, thể tích thấp hơn khối đặc (158 so với khoảng 180\,cm$^3$), cạnh dài 61\,mm hơi dư so với 57\,mm, và chưa có màu hay hoa văn nhãn dán. Chưa đo bằng số độ lệch so với hình hộp chuẩn.
+
+Nguyên nhân chính:
+\begin{itemize}
+\item Tư thế máy ảnh còn nhiễu khoảng 3\,px vì tờ giấy in hơi gợn và đặt trên thùng carton, và hiệu chỉnh bàn cờ chưa tốt (RMS 1,435\,px) vì tờ bàn cờ không phẳng.
+\item Ảnh góc thấp mới có 8 ảnh, bị nén còn 718$\times$1276\,px và phải phóng lên, nên viền kém sắc.
+\item Visual hull bản chất không biểu diễn được phần lõm và luôn lớn hơn hoặc bằng vật thật.
+\end{itemize}
+
+\section{Hạn chế và hướng phát triển}
+\begin{enumerate}
+\item \textbf{Chụp lại dữ liệu tốt hơn}: ảnh gốc 2268$\times$4032, tờ marker dán phẳng lên mặt cứng, thêm 12--16 ảnh góc 10--25$^\circ$ đều quanh vật.
+\item \textbf{Hiệu chỉnh lại} với bàn cờ dán phẳng, ít nhất 10 ảnh nghiêng 35--45$^\circ$, để RMS $<1$\,px.
+\item \textbf{Đo định lượng}: dùng thước kẹp đo Rubik thật rồi so với STL, báo cáo sai số theo mm.
+\item \textbf{Làm mượt cạnh} để giảm hiện tượng bo tròn.
+\item \textbf{Mở rộng sang cục sạc}: bỏ giả định lồi và đỉnh phẳng, thêm bước quét mặt phẳng (plane-sweep) để khôi phục phần lõm; kiểm tra mặt nạ với vật tối và có bóng.
+\item \textbf{Tô màu} mô hình từ ảnh gốc.
+\end{enumerate}
+
+\section*{Tài liệu và mã nguồn}
+Mã nguồn nằm trong thư mục dự án: face3d/multiview.py (pipeline), face3d/synthetic\_mv.py (dữ liệu giả lập), tools/make\_marker\_sheet.py (tờ marker), main.py (dòng lệnh). Kết quả: outputs/rubik/object\_hull.stl.
+
+
+\end{document}

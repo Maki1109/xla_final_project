@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+data/
+outputs/
+*.zip
+*.pdf
+!docs/marker_sheet_A4.pdf
+*.aux
+*.log
+*.out
+*.toc
+.env

@@ -1,0 +1,267 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{vietnam}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage{float}
+\usepackage[colorlinks=true, linkcolor=black, urlcolor=blue, citecolor=blue]{hyperref}
+\usepackage{amsmath}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{array}
+\usepackage{tabularx}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning}
+\graphicspath{{./output/}{./}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[C]{\thepage}
+
+\definecolor{lightblue}{rgb}{0.68, 0.85, 0.90}
+\definecolor{codebg}{rgb}{0.96, 0.96, 0.96}
+\lstset{
+    language=Python,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue!70!black}\bfseries,
+    stringstyle=\color{red!60!black},
+    commentstyle=\color{green!40!black},
+    backgroundcolor=\color{codebg},
+    frame=single,
+    rulecolor=\color{black!30},
+    breaklines=true,
+    columns=fullflexible,
+    keepspaces=true,
+    showstringspaces=false
+}
+\setstretch{1.2}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.4em}
+\newcommand{\bai}[1]{\par\vspace{1.5em}\setcounter{section}{0}\setcounter{equation}{0}\addcontentsline{toc}{part}{#1}{\LARGE\bfseries #1}\par\vspace{0.8em}}
+
+\begin{document}
+\begin{titlepage}
+\begin{tikzpicture}[remember picture,overlay,inner sep=0,outer sep=0]
+     \draw[blue!70!black,line width=4pt] ([xshift=-1.5cm,yshift=-2cm]current page.north east) coordinate (A)--([xshift=1.5cm,yshift=-2cm]current page.north west) coordinate(B)--([xshift=1.5cm,yshift=2cm]current page.south west) coordinate (C)--([xshift=-1.5cm,yshift=2cm]current page.south east) coordinate(D)--cycle;
+
+     \draw ([yshift=0.5cm,xshift=-0.5cm]A)-- ([yshift=0.5cm,xshift=0.5cm]B)--
+     ([yshift=-0.5cm,xshift=0.5cm]B) --([yshift=-0.5cm,xshift=-0.5cm]B)--([yshift=0.5cm,xshift=-0.5cm]C)--([yshift=0.5cm,xshift=0.5cm]C)--([yshift=-0.5cm,xshift=0.5cm]C)-- ([yshift=-0.5cm,xshift=-0.5cm]D)--([yshift=0.5cm,xshift=-0.5cm]D)--([yshift=0.5cm,xshift=0.5cm]D)--([yshift=-0.5cm,xshift=0.5cm]A)--([yshift=-0.5cm,xshift=-0.5cm]A)--([yshift=0.5cm,xshift=-0.5cm]A);
+
+
+     \draw ([yshift=-0.3cm,xshift=0.3cm]A)-- ([yshift=-0.3cm,xshift=-0.3cm]B)--
+     ([yshift=0.3cm,xshift=-0.3cm]B) --([yshift=0.3cm,xshift=0.3cm]B)--([yshift=-0.3cm,xshift=0.3cm]C)--([yshift=-0.3cm,xshift=-0.3cm]C)--([yshift=0.3cm,xshift=-0.3cm]C)-- ([yshift=0.3cm,xshift=0.3cm]D)--([yshift=-0.3cm,xshift=0.3cm]D)--([yshift=-0.3cm,xshift=-0.3cm]D)--([yshift=0.3cm,xshift=-0.3cm]A)--([yshift=0.3cm,xshift=0.3cm]A)--([yshift=-0.3cm,xshift=0.3cm]A);
+
+\end{tikzpicture}
+
+\begin{center}
+    \vspace{0.5cm}
+    {\bf\Large ĐẠI HỌC QUỐC GIA HÀ NỘI}\\[0.5em]
+    {\bf\Large TRƯỜNG ĐẠI HỌC CÔNG NGHỆ}\\[2em]
+
+    \vspace{8pt}
+    \includegraphics[width=0.35\textwidth]{rufrbr.png}\\[2em]
+    \vspace{8pt}
+
+    {\bf\LARGE BÁO CÁO ĐỒ ÁN \\[0.5em]
+    \bf\LARGE XỬ LÝ ẢNH VÀ THỊ GIÁC ROBOT}\\[6em]
+\end{center}
+
+\begin{flushleft}
+
+    \hspace*{3.2cm} {\bf\LARGE Giảng viên hướng dẫn:  }\\[0.7em]
+    \hspace*{3.2cm} {\LARGE Bùi Đình Đăng }\\[3em]
+
+    \hspace*{3.2cm} {\bf\LARGE Sinh viên thực hiện: }\\[0.7em]
+    \hspace*{3.2cm} {\LARGE Lương Nguyễn Việt Sang - 23020762}\\[0.9em]
+    \hspace*{3.2cm} {\LARGE Nguyen - 23020763}\\[0.9em]
+    \hspace*{3.2cm} {\LARGE Duong - 23020764}\\[0.9em]
+\end{flushleft}
+
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Giới thiệu đề tài}
+
+\subsection{Bài toán}
+Đề tài chuyển ảnh 2D sang mô hình 3D: chụp một vật thật bằng điện thoại từ nhiều góc xung quanh (khoảng 360$^\circ$), sau đó xử lý các ảnh 2D trên máy tính để dựng ra mô hình 3D dạng lưới tam giác (file STL), sao cho giống vật thật nhất có thể và đo được kích thước theo milimét. Mục tiêu của nhóm là một quy trình chung cho nhiều vật khác nhau.
+
+\subsection{Vật thử nghiệm}
+Vật được dùng trong báo cáo này là một tấm nhựa màu vàng hình chữ nhật dài (đồ chơi xếp hình) đặt trên mặt ghế gỗ. Mặt trên của tấm có năm hốc lõm với năm hình dạng: tròn nhỏ, vuông, lục giác, tam giác và tròn lớn (Hình~\ref{fig:samples}). Vật gần như phẳng, nên thông tin quan trọng nhất cần khôi phục là hình dạng và độ sâu của các hốc trên mặt trên.
+
+\subsection{Hướng tiếp cận: ánh xạ độ cao}
+Với vật dạng tấm, nhóm dùng phương pháp ánh xạ độ cao (heightmap): mô hình được mô tả bằng một hàm $z=h(x,y)$ cho biết độ cao của bề mặt tại mỗi điểm trên mặt phẳng nằm ngang. Mặt trên của tấm có $h=T$ (bề dày tấm), còn trong hốc có $h=T-d$ với $d$ là độ sâu hốc. Từ $h(x,y)$ ta dựng được khối đặc có đáy phẳng và thành bên thẳng đứng.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{fig_plate_samples.jpg}
+\caption{Ba trong 13 ảnh chụp tấm nhựa vàng từ các hướng khác nhau (ảnh gốc 1920$\times$2560 px).}
+\label{fig:samples}
+\end{figure}
+
+\section{Cơ sở lý thuyết và thuật toán}
+
+\subsection{Mô hình máy ảnh và hiệu chỉnh}
+Một điểm 3D $\mathbf{X}$ được chiếu lên ảnh theo mô hình lỗ kim:
+\begin{equation}
+\lambda\begin{pmatrix}u\\v\\1\end{pmatrix}=\mathbf{K}\,(\mathbf{R}\mathbf{X}+\mathbf{t}),\qquad
+\mathbf{K}=\begin{pmatrix}f_x&0&c_x\\0&f_y&c_y\\0&0&1\end{pmatrix}
+\end{equation}
+Ma trận nội tại $\mathbf{K}$ được lấy từ lần hiệu chỉnh bàn cờ trước đó của cùng chiếc điện thoại (RMS tái chiếu 0,489\,px ở ảnh 1200$\times$1600), rồi nhân tỉ lệ 1,6 lần để khớp ảnh 1920$\times$2560 của bộ ảnh này. Kết quả: $f_x\approx1936$\,px, $f_y\approx1947$\,px, $(c_x,c_y)\approx(990,\,1276)$.
+
+\subsection{Chỉnh phối cảnh mặt trên bằng homography}
+Mặt trên của tấm là một mặt phẳng, nên ảnh của nó liên hệ với hình chữ nhật thật qua một phép biến đổi homography $\mathbf{H}$. Nhóm chọn bằng tay bốn góc mặt trên trong ảnh (trái trên, phải trên, phải dưới, trái dưới) rồi tính $\mathbf{H}$ ánh xạ hình vuông đơn vị vào bốn góc đó. Ảnh được nắn lại thành hình chữ nhật nhìn thẳng từ trên xuống với tỉ lệ 5 pixel cho mỗi milimét.
+
+Tỉ lệ dài/rộng của hình chữ nhật không lấy từ pixel (vì phối cảnh làm méo) mà tính từ $\mathbf{K}$. Đặt $\mathbf{M}=\mathbf{K}^{-1}\mathbf{H}=[\mathbf{m}_1\ \mathbf{m}_2\ \mathbf{m}_3]$. Vì hai trục của mặt phẳng trực chuẩn trong không gian 3D nên
+\begin{equation}
+\frac{\text{dài}}{\text{rộng}}=\frac{\lVert\mathbf{m}_1\rVert}{\lVert\mathbf{m}_2\rVert},\qquad
+\mathbf{n}=\frac{\mathbf{m}_1}{\lVert\mathbf{m}_1\rVert}\times\frac{\mathbf{m}_2}{\lVert\mathbf{m}_2\rVert}
+\end{equation}
+với $\mathbf{n}$ là pháp tuyến mặt phẳng. Góc nhìn lệch pháp tuyến $\theta$ là góc giữa $\mathbf{n}$ và tia nhìn qua tâm mặt trên. Với ảnh được dùng, tỉ lệ dài/rộng tính được là 4,48 và $\theta=27{,}1^\circ$.
+
+\subsection{Tách hốc theo độ bão hòa màu}
+Trong ảnh nắn chỉnh, đáy hốc có màu vàng đậm hơn (bão hòa cao hơn) mặt trên. Các bước:
+\begin{enumerate}
+\item Làm mờ Gauss rồi chuyển sang không gian HSV, lấy kênh bão hòa $S$.
+\item Chọn ngưỡng tự động bằng Otsu (với ảnh này $t=220$), bỏ viền 8 pixel quanh ảnh.
+\item Mở và đóng hình thái học, lấp lỗ, bỏ các đốm nhỏ hơn 3000 pixel (bóng, vân gỗ).
+\item Thay mỗi vùng còn lại bằng bao lồi của nó. Cách này dùng được vì mọi hốc của vật này đều lồi, và cho biên sạch hơn.
+\end{enumerate}
+
+\subsection{Ước lượng độ sâu hốc từ thành hốc}
+Khi nhìn nghiêng một góc $\theta$ so với pháp tuyến, ta thấy một dải thành hốc phía xa. Nếu đo được bề rộng dải thành trên mặt phẳng nắn chỉnh là $w$ thì độ sâu hốc là
+\begin{equation}
+d=\frac{w}{\tan\theta}
+\end{equation}
+Với $w\approx6{,}6$\,mm và $\theta=27{,}1^\circ$, độ sâu ước lượng là $d\approx12{,}9$\,mm.
+
+\subsection{Dựng khối đặc và xuất STL}
+Mặt nạ hốc được thu về độ phân giải 2 pixel/mm và làm mịn Gauss ($\sigma=0{,}8$) để biên không răng cưa. Độ cao tại mỗi điểm là $h=T-d\cdot m(x,y)$ với $m\in[0,1]$ là mặt nạ đã làm mịn. Từ lưới độ cao, chương trình dựng khối đặc kín gồm mặt trên, bốn thành bên và đáy phẳng, kiểm tra tính kín (watertight) rồi ghi file STL nhị phân.
+
+\section{Quy trình (pipeline)}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.5cm,
+  box/.style={rectangle,rounded corners,draw=blue!60!black,fill=blue!6,minimum width=3.3cm,minimum height=0.95cm,align=center,font=\small},
+  arr/.style={-{Stealth[length=2.2mm]},thick}]
+ \node[box] (a) {Chụp ảnh\\tấm nhựa nhiều góc};
+ \node[box,right=of a] (b) {Chọn 4 góc\\mặt trên};
+ \node[box,right=of b] (c) {Homography\\nắn chỉnh mặt trên};
+ \node[box,below=0.7cm of c] (d) {Tách hốc\\HSV + Otsu};
+ \node[box,left=of d] (e) {Độ sâu hốc\\$d=w/\tan\theta$};
+ \node[box,left=of e] (f) {Lưới độ cao\\$h=T-d\cdot m$};
+ \node[box,below=0.7cm of f] (g) {Khối đặc kín\\file STL};
+ \draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d); \draw[arr] (d)--(e); \draw[arr] (e)--(f); \draw[arr] (f)--(g);
+\end{tikzpicture}
+\caption{Sơ đồ quy trình dựng mô hình tấm nhựa từ ảnh.}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}l X X@{}}
+\toprule
+\textbf{Bước} & \textbf{Đầu vào} & \textbf{Đầu ra} \\
+\midrule
+1. Chụp dữ liệu & tấm nhựa đặt trên mặt ghế & 13 ảnh 1920$\times$2560 \\
+2. Ma trận máy ảnh & kết quả hiệu chỉnh bàn cờ trước đó & $\mathbf{K}$ cho ảnh 1920$\times$2560 \\
+3. Nắn chỉnh & ảnh, bốn góc mặt trên, $\mathbf{K}$ & ảnh nhìn thẳng 1000$\times$222 px, tỉ lệ dài/rộng, góc $\theta$ \\
+4. Tách hốc & ảnh nắn chỉnh & mặt nạ hốc nhị phân \\
+5. Độ sâu & $\theta$, bề rộng dải thành & độ sâu $d$ (mm) \\
+6. Dựng khối & mặt nạ, $T$, $d$ & file STL kín \\
+\bottomrule
+\end{tabularx}
+\caption{Các bước của pipeline.}
+\end{table}
+
+Các bước 3 đến 6 nằm trong module plate\_heightmap của mã nguồn. Kích thước thật của tấm chưa đo, nên nhóm giả định chiều dài 200\,mm và bề dày $T=20$\,mm; mọi số đo milimét của mô hình tỉ lệ theo hai giả định này.
+
+\section{Thiết lập thí nghiệm}
+
+\begin{itemize}
+\item Thiết bị: điện thoại iPhone, camera chính, ảnh dọc 1920$\times$2560 px.
+\item Vật: tấm nhựa vàng có năm hốc, đặt trên mặt ghế gỗ trong phòng, ánh sáng trong nhà có bóng đổ.
+\item Dữ liệu: 13 ảnh chụp quanh tấm ở nhiều hướng và độ cao, tấm xoay trong ảnh từ nằm ngang đến nằm dọc.
+\item Ảnh được dùng để dựng mô hình: ảnh đầu tiên trong bộ, nhìn nghiêng khoảng 27$^\circ$ so với pháp tuyến mặt trên.
+\end{itemize}
+
+\section{Tiến độ hiện tại}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+\textbf{Hạng mục} & \textbf{Trạng thái} & \textbf{Ghi chú} \\
+\midrule
+Chụp 13 ảnh quanh tấm & Xong & Chưa có tờ marker hay vật chuẩn trong ảnh \\
+Ma trận máy ảnh $\mathbf{K}$ & Xong & Lấy từ lần hiệu chỉnh bàn cờ trước, RMS 0,489\,px \\
+Nắn chỉnh mặt trên bằng homography & Xong & Chọn góc bằng tay, chỉ trên 1 ảnh \\
+Tách hốc & Xong & Còn sai ở biên hốc, xem phần kết quả \\
+Ước lượng độ sâu hốc & Xong, thô & Một độ sâu chung cho cả năm hốc \\
+Dựng khối đặc và xuất STL & Xong & Lưới kín, 73\,146 tam giác \\
+Dùng cả 13 ảnh & Chưa làm & Mới dùng 1 ảnh \\
+Đo kích thước thật của tấm & Chưa làm & Đang giả định dài 200\,mm, dày 20\,mm \\
+Độ sâu từng hốc, thành nghiêng & Chưa làm & Hiện thành thẳng đứng, đáy phẳng \\
+Đánh giá số học so với vật thật & Chưa làm & Chưa có số đo thật để so sánh \\
+\bottomrule
+\end{tabularx}
+\caption{Trạng thái các hạng mục.}
+\end{table}
+
+\section{Kết quả}
+
+\subsection{Các bước trung gian}
+Hình~\ref{fig:steps} cho thấy ba kết quả trung gian trên ảnh đầu tiên: ảnh mặt trên sau khi nắn chỉnh (trên), mặt nạ hốc (giữa) và đường biên mặt nạ vẽ chồng lên ảnh (dưới). Sau khi nắn chỉnh, tấm trở thành hình chữ nhật thẳng với năm hốc xếp thành hàng đúng như ảnh thật, kích thước $200\times44$\,mm.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig_plate_steps.jpg}
+\caption{Từ trên xuống: mặt trên sau khi nắn chỉnh, mặt nạ hốc, biên mặt nạ vẽ chồng lên ảnh.}
+\label{fig:steps}
+\end{figure}
+
+Mặt nạ tìm đúng năm hốc, tổng diện tích khoảng 2249\,mm$^2$. Tuy vậy biên còn chưa chính xác: hình tròn bị méo và bị cắt góc, lục giác và tam giác bị bo, hốc tròn lớn lệch về phía thành nhìn thấy. Nguyên nhân là phần thành hốc nhìn thấy cùng màu vàng đậm với đáy hốc nên bị tính vào mặt nạ, và bao lồi làm tròn các góc.
+
+\subsection{Mô hình STL}
+Mô hình cuối cùng là khối đặc kín gồm 73\,146 tam giác, kích thước $199{,}5\times44{,}0\times20{,}0$\,mm, thể tích khoảng 146{,}6\,cm$^3$ (Hình~\ref{fig:stl}). Các hốc có độ sâu 12,9\,mm, thành thẳng đứng và đáy phẳng.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\textwidth]{fig_plate_stl.png}
+\caption{Mô hình STL của tấm nhựa nhìn từ hai hướng.}
+\label{fig:stl}
+\end{figure}
+
+\subsection{Đánh giá}
+Mô hình đúng về bố cục (một tấm dài có năm hốc theo đúng thứ tự hình dạng), nhưng chưa giống vật thật. Các nguyên nhân chính:
+\begin{itemize}
+\item Hình dạng hốc: biên mặt nạ méo và bị làm tròn như đã nêu ở trên, nên các hốc không còn đúng hình tròn, vuông, lục giác, tam giác.
+\item Kích thước thật chưa biết: chiều dài 200\,mm và bề dày 20\,mm là giả định, độ sâu 12,9\,mm lại suy ra từ giả định đó, nên mọi số đo mm chỉ mang tính tỉ lệ.
+\item Độ sâu: chỉ ước lượng được từ bề rộng dải thành đo ở một ảnh, và dùng một giá trị chung cho cả năm hốc, trong khi thực tế mỗi hốc có thể có độ sâu và thành nghiêng khác nhau.
+\item Chỉ dùng một trong 13 ảnh, nên chưa tận dụng được thông tin nhìn từ nhiều hướng. Ảnh nhìn từ nhiều hướng có thể cho thấy đúng thành và đáy của từng hốc.
+\item Bốn góc mặt trên chọn tay nên có sai số vài pixel, ảnh hưởng đến tỉ lệ dài/rộng và góc $\theta$.
+\end{itemize}
+
+\section{Hạn chế và hướng phát triển}
+\begin{enumerate}
+\item Đo tấm thật bằng thước kẹp (dài, rộng, dày, độ sâu từng hốc, kích thước từng hình) để thay các giả định và đánh giá sai số theo mm.
+\item Cải thiện mặt nạ hốc: phân biệt đáy hốc với thành hốc, thay bao lồi bằng đa giác khớp hình dạng (đường tròn, hình vuông, lục giác, tam giác).
+\item Dùng cả 13 ảnh: ước lượng độ sâu từng hốc từ nhiều góc nhìn thay vì một ảnh.
+\item Chụp lại với một vật chuẩn hoặc tờ marker đặt cạnh tấm để có tỉ lệ milimét và tư thế máy ảnh chính xác trong mọi ảnh.
+\item Tự động hóa việc tìm bốn góc mặt trên.
+\item Tô màu mô hình từ ảnh gốc.
+\end{enumerate}
+
+\section*{Tài liệu và mã nguồn}
+Mã nguồn nằm trong thư mục dự án: face3d/plate\_heightmap.py (nắn chỉnh, tách hốc, dựng khối) và face3d/meshing.py (dựng lưới và kiểm tra tính kín). Kết quả: outputs/plate\_360/plate\_heightmap.stl.
+
+\end{document}

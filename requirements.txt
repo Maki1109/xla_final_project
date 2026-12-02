@@ -1,0 +1,17 @@
+# Bắt buộc
+numpy>=1.24
+opencv-contrib-python>=4.8   # cần SIFT (OpenCV >= 4.4 đã có sẵn trong bản thường)
+scipy>=1.10
+scikit-image>=0.21
+matplotlib>=3.7
+pandas>=2.0
+pyyaml>=6.0
+tabulate>=0.9               # in bảng markdown trong summary.md
+streamlit>=1.30
+plotly>=5.9
+pytest>=7.0
+
+# Tuỳ chọn - Nhánh B (Vision AI)
+# torch>=2.0                # MiDaS qua torch.hub (tải mô hình lần đầu cần mạng)
+# timm                      # cho DPT_Hybrid / DPT_Large
+# transformers              # cho Depth Anything V2
